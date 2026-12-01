@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Device registry, telemetry ingest, per-device state actor, command mock adapter. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use synthetic devices with stable identities and sequence numbers, bounded telemetry, explicit authorization and mock command acknowledgments; no real device control.
+
+### Executable acceptance workload
+Connect 100 mock devices, drop and reconnect one, reject wrong identity and stale command acknowledgement.
+
+### Formal obligations
+Device isolation, monotonic sequence and bounded queues. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Telemetry/sec, reconnect latency and memory/device. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
